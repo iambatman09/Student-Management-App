@@ -1,0 +1,84 @@
+<div class="container-fluid py-5" style="background: linear-gradient(104deg,#ededed, #00fff3); min-height: 100vh;">
+  <div class="row justify-content-center">
+    <div class="col-lg-8 col-xl-6">
+
+      <div class="card border-0 shadow-lg rounded-4">
+        <div class="card-body p-5">
+          <h3 class="mb-0 fw-bold">{{ isEdit ? 'Edit Student Details' : 'Add Student Details' }}</h3>
+          <div class="card-body p-5">
+            <form [formGroup]="form" (ngSubmit)="save()">
+              <div class="mb-3">
+                <label class="form-label">Name</label>
+                <input class="form-control" formControlName="name" />
+                <div *ngIf="form.get('name')?.invalid && form.get('name')?.touched" class="text-danger">Name is
+                  required
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">English</label>
+                <input id="english" type="number" class="form-control" formControlName="english" />
+                <div *ngIf="form.get('english')?.invalid && form.get('english')?.touched" class="text-danger">
+                  English required (0-100)
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Tamil</label>
+                <input id="tamil" type="number" class="form-control" formControlName="tamil" />
+                <div *ngIf="form.get('tamil')?.invalid && form.get('tamil')?.touched" class="text-danger">
+                  Tamil required (0-100)
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Maths</label>
+                <input type="number" class="form-control" formControlName="maths" />
+                <div *ngIf="form.get('maths')?.invalid && form.get('maths')?.touched" class="text-danger">
+                  Maths required (0-100)
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Science</label>
+                <input type="number" class="form-control" formControlName="science" />
+                <div *ngIf="form.get('science')?.invalid && form.get('science')?.touched" class="text-danger">
+                  Science required (0-100)
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Social</label>
+                <input type="number" class="form-control" formControlName="social" />
+                <div *ngIf="form.get('social')?.invalid && form.get('social')?.touched" class="text-danger">
+                  Social required (0-100)
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Total Mark</label>
+                <input type="number" class="form-control" formControlName="totalMarks" readonly />
+                <div *ngIf="form.get('totalMarks')?.invalid && form.get('totalMarks')?.touched" class="text-danger">
+                  Total Marks required (0-500)
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Address (city)</label>
+                <input class="form-control" formControlName="address" />
+                <div *ngIf="form.get('address')?.invalid && form.get('address')?.touched" class="text-danger">
+                  Address is required
+                </div>
+              </div>
+
+              <button class="btn btn-success" type="submit" [disabled]="loading">{{ isEdit ? 'Update' : 'Create'
+                }}</button>
+              <button class="btn btn-warning ms-2" (click)="clear()">Clear</button>
+              <button class="btn btn-danger ms-2" routerLink="/">Close</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,88 @@
+<div class="container-fluid py-5" style="background: linear-gradient(104deg,#ededed, #00fff3); min-height: 100vh;">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <a class="btn btn-outline-primary btn-sm rounded-pill px-3 hover-scale" routerLink="/">
+      <i class="bi bi-arrow-left me-2"></i>Back to Home
+    </a>
+  </div>
+
+  <div *ngIf="loading" class="d-flex justify-content-center align-items-center min-vh-50">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Loading...</span>
+    </div>
+  </div>
+
+  <div *ngIf="error" class="alert alert-danger alert-dismissible fade show rounded-3 shadow-sm" role="alert">
+    {{error}}
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  </div>
+
+  <div *ngIf="student" class="card border-0 rounded-3 shadow" style="background: #ffffff; overflow: hidden;">
+    <div class="card-header bg-dark bg-gradient text-white p-3 rounded-top-3">
+      <h3 class="card-title mb-0 fw-bold">{{student.name}}</h3>
+    </div>
+    <div class="card-body p-4">
+      <div class="row g-4">
+        <div class="col-md-6">
+          <div class="card border-0 shadow-sm rounded-4">
+            <div class="card-body">
+              <h5 class="card-title fw-bold text-primary mb-3">
+                Marks Details
+              </h5>
+
+              <div class="row">
+                <div class="col-6 col-md-4 mb-2">
+                  <p class="mb-1"><strong class="text-muted">English:</strong> {{ student.english }}</p>
+                </div>
+                <div class="col-6 col-md-4 mb-2">
+                  <p class="mb-1"><strong class="text-muted">Tamil:</strong> {{ student.tamil }}</p>
+                </div>
+                <div class="col-6 col-md-4 mb-2">
+                  <p class="mb-1"><strong class="text-muted">Maths:</strong> {{ student.maths }}</p>
+                </div>
+                <div class="col-6 col-md-4 mb-2">
+                  <p class="mb-1"><strong class="text-muted">Science:</strong> {{ student.science }}</p>
+                </div>
+                <div class="col-6 col-md-4 mb-2">
+                  <p class="mb-1"><strong class="text-muted">Social:</strong> {{ student.social }}</p>
+                </div>
+                <div class="col-6 col-md-4 mb-2">
+                  <p class="mb-1"><strong class="text-muted">Total Marks:</strong> {{ student.totalMarks }}</p>
+                </div>
+                <div class="col-12">
+                  <p class="mb-0"><strong class="text-muted">Address:</strong> {{ student.address }}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div *ngIf="weather" class="card border-0 rounded-3 p-3"
+            style="background: linear-gradient(135deg, #4a90e2, #87ceeb); color: #ffffff;">
+            <h5 class="card-title mb-3 fw-bold">
+              Weather in {{ weather.city ?? 'Unknown' }}
+            </h5>
+            <div class="d-flex align-items-center mb-3">
+              <i class="bi me-2 fs-3" [ngClass]="getWeatherIcons(weather.description, weather.temperatureC).tempIcon">
+              </i>
+              <p class="mb-0">
+                <strong>Temperature:</strong> {{ weather.temperatureC ?? 'N/A' }} °C
+              </p>
+            </div>
+
+            <div class="d-flex align-items-center">
+              <i class="bi me-2 fs-3" [ngClass]="getWeatherIcons(weather.description, weather.temperatureC).descIcon"
+                style="color: #f0f0f0;">
+              </i>
+              <p class="mb-0">
+                <strong>Condition:</strong> {{ weather?.description ?? 'N/A' | titlecase }}
+              </p>
+            </div>
+          </div>
+          <div *ngIf="!weather" class="text-muted p-3 bg-light rounded-3 shadow-sm">
+            Weather information not available.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

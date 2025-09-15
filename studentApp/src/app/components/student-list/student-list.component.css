@@ -1,0 +1,12 @@
+.custom-header {
+  background: linear-gradient(135deg, #4a90e2, #87ceeb) !important;
+}
+
+.custom-header th {
+  background: transparent !important;
+  border-color: rgba(255, 255, 255, 0.3) !important;
+}
+
+tbody tr:hover {
+  background-color: rgba(0, 0, 0, 0.075);
+}
